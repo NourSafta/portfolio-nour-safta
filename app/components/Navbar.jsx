@@ -51,7 +51,7 @@ const Navbar = ({ onChatClick }) => {
       const scrollTop = window.scrollY;
       const docHeight =
         document.documentElement.scrollHeight - window.innerHeight;
-      const scrolled = (scrollTop / docHeight) * 100;
+      const scrolled = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
       setScrollProgress(scrolled);
     };
 
@@ -60,11 +60,11 @@ const Navbar = ({ onChatClick }) => {
   }, []);
 
   const openMenu = () => {
-    sideMenuRef.current.style.transform = "translateX(-16rem)";
+    sideMenuRef.current?.classList.remove("translate-x-full");
   };
 
   const closeMenu = () => {
-    sideMenuRef.current.style.transform = "translateX(16rem)";
+    sideMenuRef.current?.classList.add("translate-x-full");
   };
 
   const linkClasses = (id) =>
@@ -196,7 +196,7 @@ const Navbar = ({ onChatClick }) => {
 
         <ul
           ref={sideMenuRef}
-          className="flex md:hidden flex-col gap-4 py-20 px-10 fixed top-0 right-[-16rem] w-64 h-screen bg-green-50 dark:bg-gray-900 backdrop-blur-md transition-transform duration-500 z-[100] shadow-2xl cursor-pointer"
+          className="flex md:hidden flex-col gap-4 py-20 px-8 fixed top-0 right-0 w-64 max-w-[85vw] h-[100dvh] bg-green-50 dark:bg-gray-900 backdrop-blur-md transition-transform duration-500 z-[100] shadow-2xl cursor-pointer translate-x-full"
         >
           <div
             className="absolute top-6 right-6 cursor-pointer"

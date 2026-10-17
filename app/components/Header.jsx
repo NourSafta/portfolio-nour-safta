@@ -8,7 +8,7 @@ const Header = () => {
   const [showIntro, setShowIntro] = useState(true);
 
   return (
-    <div className="w-11/12 max-w-3xl text-center mx-auto h-screen flex flex-col justify-center items-center gap-4">
+    <div id="top" className="w-full max-w-3xl text-center mx-auto min-h-[100svh] px-5 sm:px-8 pt-24 pb-12 flex flex-col justify-center items-center gap-4">
       <motion.div
         initial={{ scale: 0 }}
         whileInView={{ scale: 1 }}
@@ -17,7 +17,7 @@ const Header = () => {
         <Image
           src={assets.profile_img}
           alt="Profile picture of Nour Safta"
-          className="rounded-full w-32 mt-25"
+          className="rounded-full w-24 sm:w-32"
         />
       </motion.div>
 
@@ -25,7 +25,7 @@ const Header = () => {
         initial={{ y: -20, opacity: 0 }}
         whileInView={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.6, delay: 0.3 }}
-        className="flex items-center gap-2 text-xl md:text-2xl mb-3 font-Ovo"
+        className="flex flex-wrap justify-center items-center gap-2 text-xl md:text-2xl mb-3 font-Ovo"
       >
         Hey! I'm Nour Safta <span className="text-2xl">✨</span>
       </motion.h1>
@@ -34,12 +34,12 @@ const Header = () => {
         initial={{ y: -30, opacity: 0 }}
         whileInView={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.8, delay: 0.5 }}
-        className="text-3xl sm:text-4xl lg:text-5xl font-Ovo"
+        className="text-3xl sm:text-4xl lg:text-5xl leading-tight font-Ovo"
       >
         Software Engineer based in Tunisia.
       </motion.h2>
 
-      <div className="max-w-2xl mx-auto text-left font-Ovo text-lg">
+      <div className="w-full max-w-2xl mx-auto text-left font-Ovo text-base sm:text-lg">
         <button
           onClick={() => setShowIntro((prev) => !prev)}
           className="flex items-center gap-2 text-green-700 hover:text-green-900 transition-colors mb-3 group"
@@ -80,7 +80,7 @@ const Header = () => {
         </AnimatePresence>
       </div>
 
-      <div className="flex flex-col sm:flex-row items-center gap-4 mt-4">
+      <div className="flex w-full flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 sm:gap-4 mt-4">
         <motion.a
           aria-label="Contact Nour Safta"
           initial={{ y: 30, opacity: 0 }}
@@ -96,7 +96,7 @@ const Header = () => {
           }}
           transition={{ duration: 0.6, delay: 0.2 }}
           href="#contact"
-          className="px-10 py-3 border border-white rounded-full bg-black text-white flex items-center gap-2 relative overflow-hidden group"
+          className="justify-center px-7 sm:px-10 py-3 border border-white rounded-full bg-black text-white flex items-center gap-2 relative overflow-hidden group"
         >
           <span className="relative z-10 text-lg">contact me</span>
           <motion.span
@@ -137,7 +137,7 @@ const Header = () => {
           transition={{ duration: 0.6, delay: 0.2 }}
           href="/assets/public/nour-resume.pdf"
           download
-          className="px-10 py-3 border rounded-full border-gray-500 flex items-center gap-2 bg-white text-black relative group"
+          className="justify-center px-7 sm:px-10 py-3 border rounded-full border-gray-500 flex items-center gap-2 bg-white text-black relative group"
         >
           <span className="relative z-10 text-lg">my resume</span>
           <motion.span
@@ -153,7 +153,7 @@ const Header = () => {
           </motion.span>
 
           {/* Updated Tooltip: appears immediately on hover of the entire button */}
-          <div className="absolute left-full ml-2 top-1/2 -translate-y-1/2 opacity-0 group-hover:opacity-100 transition-opacity duration-150 ease-in-out pointer-events-none">
+          <div className="hidden sm:block absolute left-full ml-2 top-1/2 -translate-y-1/2 opacity-0 group-hover:opacity-100 transition-opacity duration-150 ease-in-out pointer-events-none">
             <div className="relative bg-black text-white text-sm px-4 py-3 rounded-lg whitespace-nowrap">
               Download it, you won't regret it! 😉
               <div className="absolute -left-1.5 top-1/2 -translate-y-1/2 w-3 h-3 bg-black transform rotate-45"></div>

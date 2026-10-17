@@ -21,7 +21,7 @@ const BackToTopButton = () => {
   return isVisible ? (
     <button
       onClick={scrollToTop}
-      className="fixed bottom-8 right-8 w-12 h-12 rounded-full bg-gray-800 border-none font-semibold flex items-center justify-center shadow-[0_0_0_4px_rgba(180,160,255,0.253)] cursor-pointer transition-all duration-300 overflow-hidden group hover:bg-green-600 hover:w-[140px] hover:rounded-[50px]"
+      className="fixed bottom-4 right-4 sm:bottom-8 sm:right-8 w-12 h-12 rounded-full bg-gray-800 border-none font-semibold flex items-center justify-center shadow-[0_0_0_4px_rgba(180,160,255,0.253)] cursor-pointer transition-all duration-300 overflow-hidden group hover:bg-green-600 hover:w-[140px] hover:rounded-[50px] z-40"
     >
       <svg
         className="w-3 transition-all duration-300 group-hover:-translate-y-[200%]"
@@ -44,7 +44,7 @@ const Footer = () => {
     <>
     <div className="mt-20 text-center pb-10 footer">
       <div className="mt-20 text-center pb-10">
-        <div className="flex flex-col sm:flex-row justify-between items-center text-sm dark:!text-white text-gray-700 mb-6 px-[10%]">
+        <div className="flex flex-col sm:flex-row justify-between items-center gap-6 text-sm dark:!text-white text-gray-700 mb-6 px-5 sm:px-8 lg:px-[10%]">
           <div>
             <Image src={assets.logo} alt="Logo" className="w-28 sm:w-36" />
           </div>
@@ -61,19 +61,19 @@ const Footer = () => {
             <Image src={assets.email} alt="Email" className="w-5" />
             <a
               href="mailto:saftanour@gmail.com"
-              className="hover:text-green-700 dark:hover:text-green-400 font-medium text-base transition-colors"
+              className="hover:text-green-700 dark:hover:text-green-400 font-medium text-sm sm:text-base transition-colors break-all"
             >
               saftanour@gmail.com
             </a>
           </div>
         </div>
 
-        <div className="border-t border-gray-400 dark:border-gray-600 mx-[10%] pt-6">
-          <div className="flex flex-col sm:flex-row justify-between items-center text-base dark:!text-white text-gray-700">
+        <div className="border-t border-gray-400 dark:border-gray-600 mx-5 sm:mx-8 lg:mx-[10%] pt-6">
+          <div className="flex flex-col sm:flex-row justify-between items-center gap-4 text-sm sm:text-base dark:!text-white text-gray-700">
             <p className="mb-4 sm:mb-0">
               © 2025 Nour Safta. All rights reserved.
             </p>
-            <ul className="flex items-center gap-6">
+            <ul className="flex flex-wrap justify-center items-center gap-x-4 gap-y-2 sm:gap-6">
               <li>
                 <a
                   href="https://github.com/NourSafta"

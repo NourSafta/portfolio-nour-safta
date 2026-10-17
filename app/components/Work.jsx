@@ -109,7 +109,7 @@ const Work = () => {
             transition={{ duration: 0.3 }}
             key={index}
             onClick={() => setSelectedProject(project)}
-            className="w-full h-[340px] rounded-xl relative cursor-pointer group overflow-hidden border-2 border-gray-200 shadow-xl hover:shadow-2xl transition-all duration-300 bg-gradient-to-br from-white to-gray-50"
+            className="w-full h-72 sm:h-[340px] rounded-xl relative cursor-pointer group overflow-hidden border-2 border-gray-200 shadow-xl hover:shadow-2xl transition-all duration-300 bg-gradient-to-br from-white to-gray-50"
           >
             <div className="relative w-full h-full">
               <Image
@@ -119,9 +119,9 @@ const Work = () => {
                 className="object-contain"
               />
             </div>
-            <div className="bg-white/90 w-10/12 rounded-xl absolute bottom-5 left-1/2 -translate-x-1/2 py-3 px-5 flex items-center justify-between duration-500 group-hover:bottom-7 backdrop-blur-sm border border-gray-200 shadow-md hover:shadow-lg transition-all">
+            <div className="bg-white/90 w-11/12 rounded-xl absolute bottom-4 left-1/2 -translate-x-1/2 py-3 px-3 sm:px-5 flex items-center justify-between gap-2 duration-500 group-hover:bottom-6 backdrop-blur-sm border border-gray-200 shadow-md hover:shadow-lg transition-all">
               <div>
-                <h2 className="font-semibold">{project.title}</h2>
+                <h2 className="font-semibold leading-snug">{project.title}</h2>
                 <p className="text-sm text-gray-700">
                   {project.description?.slice(0, 50)}
                 </p>
@@ -171,8 +171,8 @@ const Work = () => {
         className="relative z-50"
       >
         <div className="fixed inset-0 bg-black/30" />
-        <div className="fixed inset-0 flex items-center justify-center p-4">
-          <div className="bg-white dark:bg-zinc-900 p-6 rounded-xl max-w-xl w-full shadow-2xl relative">
+        <div className="fixed inset-0 flex items-center justify-center overflow-y-auto p-3 sm:p-4">
+          <div className="bg-white dark:bg-zinc-900 p-5 sm:p-6 rounded-xl max-w-xl w-full max-h-[calc(100dvh-1.5rem)] overflow-y-auto shadow-2xl relative">
             <button
               onClick={() => setSelectedProject(null)}
               className="absolute top-3 right-3 text-white bg-red-500 hover:bg-red-600 w-8 h-8 rounded-full flex items-center justify-center cursor-pointer"

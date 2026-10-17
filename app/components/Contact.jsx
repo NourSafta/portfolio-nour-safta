@@ -41,7 +41,7 @@ const Contact = () => {
       whileInView={{ opacity: 1 }}
       transition={{ duration: 1 }}
       viewport={{ once: true }}
-      className="w-full px-6 md:px-16 xl:px-[12%] py-16 scroll-mt-20 
+      className="w-full px-5 sm:px-8 lg:px-[10%] xl:px-[12%] py-16 scroll-mt-20 
     bg-[url('/footer-bg-color.png')] dark:bg-none bg-no-repeat bg-center bg-[length:100%_auto]"
     >
       <motion.h4

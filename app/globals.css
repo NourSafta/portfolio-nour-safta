@@ -1,7 +1,4 @@
 @import "tailwindcss";
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
 
 * {
   font-family: Outfit;
@@ -9,9 +6,37 @@
 
 html,
 body {
+  width: 100%;
+  max-width: 100%;
   min-height: 100%;
+  overflow-x: clip;
   color-scheme: light dark;
   transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+img,
+video,
+canvas,
+svg {
+  max-width: 100%;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
 
 /* Light mode base */

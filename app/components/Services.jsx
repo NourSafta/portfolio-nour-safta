@@ -85,7 +85,7 @@ const Services = () => {
       animate={{ opacity: 1 }}
       transition={{ duration: 1 }}
       id="services"
-      className="w-full px-[12%] py-10 scroll-mt-20"
+      className="w-full px-5 sm:px-8 lg:px-[10%] xl:px-[12%] py-10 scroll-mt-20"
     >
       <motion.h4
         initial={{ y: -20, opacity: 0 }}
@@ -99,7 +99,7 @@ const Services = () => {
         initial={{ y: -20, opacity: 0 }}
         whileInView={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.5, delay: 0.5 }}
-        className="text-center text-5xl font-Ovo"
+        className="text-center text-4xl sm:text-5xl font-Ovo"
       >
         My Services
       </motion.h2>
@@ -120,7 +120,7 @@ const Services = () => {
       >
         {serviceData.map(({ icon, title, description }, index) => (
           <motion.div
-            whileHover={{ scale: 1.05 }}
+            whileHover={{ scale: 1.02 }}
             key={index}
             className="border border-gray-300 bg-[#FAF9F6] dark:bg-[#1f1f1f] rounded-xl px-6 py-8 shadow-sm hover:shadow-lg hover:shadow-indigo-300/30 dark:hover:shadow-cyan-400/10 transition duration-500 ease-in-out transform hover:-translate-y-2 cursor-pointer"
           >
@@ -153,8 +153,8 @@ const Services = () => {
       >
         <div className="fixed inset-0 bg-black/30" />
 
-        <div className="fixed inset-0 flex items-center justify-center p-4">
-          <div className="bg-[#f3f4f6] dark:bg-zinc-900 p-6 rounded-xl shadow-2xl w-full max-w-xl relative">
+        <div className="fixed inset-0 flex items-center justify-center overflow-y-auto p-3 sm:p-4">
+          <div className="bg-[#f3f4f6] dark:bg-zinc-900 p-5 sm:p-6 rounded-xl shadow-2xl w-full max-w-xl max-h-[calc(100dvh-1.5rem)] overflow-y-auto relative">
             {/* Close icon */}
             <button
               onClick={() => setSelectedService(null)}

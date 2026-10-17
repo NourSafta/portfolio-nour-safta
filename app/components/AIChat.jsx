@@ -91,7 +91,7 @@ const AIChat = ({ onClose }) => {
   };
 
   return (
-    <div className="fixed bottom-6 right-6 w-80 h-96 bg-white shadow-xl rounded-lg flex flex-col z-50">
+    <div className="fixed inset-x-3 bottom-3 sm:inset-x-auto sm:right-5 sm:bottom-5 w-auto sm:w-80 h-[min(28rem,calc(100dvh-1.5rem))] bg-white shadow-xl rounded-lg flex flex-col z-50">
       <div className="bg-green-500 text-white p-3 rounded-t-lg flex justify-between items-center">
         <div className="flex items-center gap-2">
           <Image src={assets.ai} alt="AI" className="w-6 h-7" />
@@ -114,7 +114,7 @@ const AIChat = ({ onClose }) => {
             }`}
           >
             <div
-              className={`inline-block px-4 py-2 rounded-lg ${
+              className={`inline-block max-w-full break-words px-4 py-2 rounded-lg ${
                 msg.sender === "ai"
                   ? "bg-gray-100 text-gray-800"
                   : "bg-green-500 text-white"

@@ -55,14 +55,14 @@ export default function FavoritesModal({ open, onClose }) {
   ];
 
   return (
-    <div className="fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center px-4 z-50">
+    <div className="fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 z-50">
       <div
         className={`
           relative bg-white dark:bg-gray-900 rounded-2xl shadow-2xl
           w-full max-w-2xl
           transform transition-all duration-300 ease-out
           ${mounted ? "opacity-100 scale-100" : "opacity-0 scale-95"}
-          overflow-hidden
+          max-h-[calc(100dvh-1.5rem)] overflow-y-auto
         `}
       >
         <button
@@ -84,7 +84,7 @@ export default function FavoritesModal({ open, onClose }) {
           />
         </div>
 
-        <div className="px-6 pb-8">
+        <div className="px-4 sm:px-6 pb-6 sm:pb-8">
           <ul className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {items.map(([label, value, color], i) => (
               <li
@@ -93,7 +93,7 @@ export default function FavoritesModal({ open, onClose }) {
                   flex items-center gap-2 p-3 rounded-lg 
                   hover:bg-gray-100 dark:hover:bg-gray-800 
                   transition-transform transform hover:scale-105
-                  ${label === "Bucket List" ? "whitespace-nowrap" : ""}
+                  min-w-0
                 `}
               >
                 <span
@@ -105,7 +105,7 @@ export default function FavoritesModal({ open, onClose }) {
                   {label}
                 </span>
                 <span className="text-gray-400 dark:text-gray-600">|</span>
-                <span className="text-sm">{value}</span>
+                <span className="min-w-0 text-sm break-words">{value}</span>
               </li>
             ))}
           </ul>

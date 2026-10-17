@@ -73,7 +73,7 @@ const About = () => {
     <>
       <motion.div
         id="about"
-        className="w-full px-[12%] py-10 scroll-mt-20"
+        className="w-full px-5 sm:px-8 lg:px-[10%] xl:px-[12%] py-10 scroll-mt-20"
         initial={{ opacity: 0 }}
         whileInView={{ opacity: 1 }}
         transition={{ duration: 1 }}
@@ -91,7 +91,7 @@ const About = () => {
           initial={{ y: -20, opacity: 0 }}
           whileInView={{ y: 0, opacity: 1 }}
           transition={{ duration: 0.5, delay: 0.5 }}
-          className="text-center text-5xl font-Ovo"
+          className="text-center text-4xl sm:text-5xl font-Ovo"
         >
           About me
         </motion.h2>
@@ -101,14 +101,14 @@ const About = () => {
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
           transition={{ duration: 0.8 }}
-          className="flex w-full flex-col lg:flex-row items-stretch gap-20 my-10"
+          className="flex w-full flex-col md:flex-row items-center md:items-stretch gap-8 lg:gap-12 my-10"
         >
           {/* Profile Image */}
           <motion.div
             initial={{ scale: 0.9, opacity: 0 }}
             whileInView={{ scale: 1, opacity: 1 }}
             transition={{ duration: 0.6 }}
-            className="w-64 sm:w-60 rounded-3xl max-w-none self-stretch"
+            className="w-48 sm:w-60 md:w-56 lg:w-64 max-w-full aspect-square md:aspect-auto md:self-stretch rounded-3xl overflow-hidden"
           >
             <Image
               src={assets.user_image}
@@ -185,7 +185,7 @@ const About = () => {
         initial={{ opacity: 0 }}
         whileInView={{ opacity: 1 }}
         transition={{ duration: 0.8 }}
-        className="w-full px-[12%] pb-10 tool-section"
+        className="w-full px-5 sm:px-8 lg:px-[10%] xl:px-[12%] pb-10 tool-section"
       >
         <motion.h4
           initial={{ y: 20, opacity: 0 }}
@@ -211,7 +211,7 @@ const About = () => {
           ))}
         </div>
       </motion.div>
-      <div className="w-full px-[12%]">
+      <div className="w-full px-5 sm:px-8 lg:px-[10%] xl:px-[12%]">
         <Divider align="start" />
       </div>
 
@@ -220,7 +220,7 @@ const About = () => {
         initial={{ opacity: 0 }}
         whileInView={{ opacity: 1 }}
         transition={{ duration: 0.8 }}
-        className="w-full px-[12%] py-10 soft-skills-section"
+        className="w-full px-5 sm:px-8 lg:px-[10%] xl:px-[12%] py-10 soft-skills-section"
       >
         <motion.div className="flex flex-col lg:flex-row items-center lg:items-start gap-10">
           <div className="lg:w-1/2">

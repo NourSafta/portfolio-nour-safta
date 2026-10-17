@@ -10,7 +10,7 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en" className="scroll-smooth dark" suppressHydrationWarning>
-      <body className="antialiased leading-8 overflow-x-hidden bg-white dark:bg-[#0e0f1b] text-black dark:text-gray-100 relative">
+      <body className="antialiased leading-8 overflow-x-clip bg-white dark:bg-[#0e0f1b] text-black dark:text-gray-100 relative">
         <div className="fixed inset-0 -z-10">
           <Image
             src={assets.background}
