@@ -1,153 +1,193 @@
-import { useState, useRef, useEffect } from "react";
-import { assets } from "../../assets/assets";
-import Image from "next/image";
+"use client";
 
-const AIChat = ({ onClose }) => {
-  const [messages, setMessages] = useState([
-    {
-      text: "👋 Hi! I'm your AI assistant. Here are some things you can ask:",
-      sender: "ai",
-    },
-    {
-      text: "✨ Try asking about:\n\n• My skills and technologies\n• Professional experience\n• Education background\n• Current projects\n• Contact information\n• Availability for work",
-      sender: "ai",
-    },
-  ]);
+import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
+import {
+  Dialog,
+  DialogPanel,
+  DialogTitle,
+} from "@headlessui/react";
+import { PaperAirplaneIcon, XMarkIcon } from "@heroicons/react/24/outline";
+import { assets } from "../../assets/assets";
+
+const initialMessages = [
+  {
+    text: "I’m the portfolio guide. Pick a topic below or ask me a question.",
+    sender: "guide",
+  },
+];
+
+const quickPrompts = ["Skills", "Experience", "Projects", "Education", "Contact"];
+
+const responses = {
+  skills:
+    "My key skills include:\n- Frontend: React, Next.js, Tailwind CSS\n- Backend: Node.js, Express\n- Design: UI/UX, Figma\n- Tools: Git, Docker, AWS",
+  experience:
+    "Professional experience:\n\nJan 2024–July 2024: Cybersecurity Research Intern at SMU\nJuly 2023–Sept 2023: Front-end Developer at TourisFair\nAug 2021: Operations Management Intern at Tunisie Construction",
+  projects:
+    "Featured projects:\n\nDarkShare Platform (React.js, Node.js, MongoDB, LLMs)\nSelf-Learn ODC Platform (React.js, Node.js, MySQL)\nProgram Management System (React.js, Node.js, React Native)\n\nVisit the work section for more details.",
+  contact:
+    "Contact Nour at saftanour@gmail.com or +216 53 299 043. Based in Tunis, Tunisia.",
+  education:
+    "Education:\n\nEngineering Diploma in Software Engineering — South Mediterranean University (2024)\nUX Design Certification — Coursera",
+  technologies:
+    "Technologies:\n\nFrontend: React, Vue, Svelte\nBackend: Node.js, Python, Go\nDatabases: MongoDB, PostgreSQL\nDevOps: AWS, Docker, Kubernetes",
+  availability:
+    "Nour is currently available for full-time positions, contract work, and freelance projects.",
+};
+
+function getResponse(question) {
+  const normalized = question.toLowerCase();
+  const match = Object.entries(responses).find(([topic]) =>
+    normalized.includes(topic)
+  );
+
+  return (
+    match?.[1] ??
+    "I can help with skills, experience, education, technologies, projects, availability, and contact details."
+  );
+}
+
+export default function AIChat({ onClose }) {
+  const [messages, setMessages] = useState(initialMessages);
   const [inputValue, setInputValue] = useState("");
   const messagesEndRef = useRef(null);
-  const [shouldScroll, setShouldScroll] = useState(false);
-
-  const aiResponses = {
-    skills:
-      "My key skills include:\n- Frontend: React, Next.js, Tailwind CSS\n- Backend: Node.js, Express\n- Design: UI/UX, Figma\n- Tools: Git, Docker, AWS",
-    experience:
-      "Professional experience:\n\nJan 2024- July 2024: Cybersecurity Research Intern at SMU\nJuly 2023-Sept 2023: FrontEnd Developer at TourisFair\nAug 2021: Operations Management Intern at Tunisie Construction",
-    projects:
-      "Featured projects:\n\n1. DarkShare Platform (React.js, Node.js, MongoDB, LLMs)\n2. Self-Learn ODC Platform (React.js, Node.js, MySQL)\n3. Program Management System (React.js, Node.js, React Native)\n\nVisit the Work section for details!",
-    contact:
-      "Contact options:\n\n📧 Email: saftanour@gmail.com\n📞 Phone: +216 53 299 043\n📍 Location: Tunis, Tunisia",
-    education:
-      "Education:\n\nEngineering Diploma Major Software Engineering - South Mediterranean University (2024)\nUX Design Certification - Coursera",
-    technologies:
-      "Technologies I work with:\n\nFrontend: React, Vue, Svelte\nBackend: Node, Python, Go\nDatabases: MongoDB, PostgreSQL\nDevOps: AWS, Docker, Kubernetes",
-    availability:
-      "I am currently available for:\n\n• Full-time positions\n• Contract work\n• Freelance projects\n\nLet me know how I can help!",
-  };
-
-  const scrollToBottom = () => {
-    messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
-  };
+  const inputRef = useRef(null);
+  const responseTimer = useRef(null);
 
   useEffect(() => {
-    // Add first message immediately
-    setMessages([
-      {
-        text: "👋 Hi! I'm your AI assistant. Here are some things you can ask:",
-        sender: "ai",
-      },
+    messagesEndRef.current?.scrollIntoView({ block: "end" });
+  }, [messages]);
+
+  useEffect(
+    () => () => {
+      window.clearTimeout(responseTimer.current);
+    },
+    []
+  );
+
+  const submitQuestion = (question) => {
+    const trimmed = question.trim();
+    if (!trimmed) return;
+
+    setMessages((current) => [
+      ...current,
+      { text: trimmed, sender: "visitor" },
     ]);
-
-    // Add second message after delay
-    const timer = setTimeout(() => {
-      setMessages((prev) => [
-        ...prev,
-        {
-          text: "✨ Try asking about:\n\n• My skills and technologies\n• Professional experience\n• Education background\n• Current projects\n• Contact information\n• Availability for work",
-          sender: "ai",
-        },
-      ]);
-      setShouldScroll(true); // Enable scrolling after both messages are present
-    }, 3000);
-
-    return () => clearTimeout(timer);
-  }, []);
-
-  useEffect(() => {
-    scrollToBottom();
-  }, [messages, shouldScroll]);
-
-  const handleSend = (e) => {
-    e.preventDefault();
-    if (!inputValue.trim()) return;
-
-    // Add user message
-    setMessages((prev) => [...prev, { text: inputValue, sender: "user" }]);
     setInputValue("");
 
-    // Simulate AI typing
-    setTimeout(() => {
-      const lowerInput = inputValue.toLowerCase();
-      let response =
-        "I'm happy to help! Try asking about my skills, experience, or projects.";
+    window.clearTimeout(responseTimer.current);
+    responseTimer.current = window.setTimeout(() => {
+      setMessages((current) => [
+        ...current,
+        { text: getResponse(trimmed), sender: "guide" },
+      ]);
+    }, 250);
+  };
 
-      Object.keys(aiResponses).forEach((key) => {
-        if (lowerInput.includes(key)) {
-          response = aiResponses[key];
-        }
-      });
-
-      setMessages((prev) => [...prev, { text: response, sender: "ai" }]);
-    }, 800);
+  const onSubmit = (event) => {
+    event.preventDefault();
+    submitQuestion(inputValue);
   };
 
   return (
-    <div className="fixed inset-x-3 bottom-3 sm:inset-x-auto sm:right-5 sm:bottom-5 w-auto sm:w-80 h-[min(28rem,calc(100dvh-1.5rem))] bg-white shadow-xl rounded-lg flex flex-col z-50">
-      <div className="bg-green-500 text-white p-3 rounded-t-lg flex justify-between items-center">
-        <div className="flex items-center gap-2">
-          <Image src={assets.ai} alt="AI" className="w-6 h-7" />
-          <h3 className="font-bold">Nour AI Assistant</h3>
-        </div>
-        <button
-          onClick={onClose}
-          className="text-white hover:text-gray-200 cursor-pointer"
-        >
-          ×
-        </button>
-      </div>
-
-      <div className="flex-1 p-4 overflow-y-auto">
-        {messages.map((msg, i) => (
-          <div
-            key={i}
-            className={`mb-3 ${
-              msg.sender === "ai" ? "text-left" : "text-right"
-            }`}
-          >
-            <div
-              className={`inline-block max-w-full break-words px-4 py-2 rounded-lg ${
-                msg.sender === "ai"
-                  ? "bg-gray-100 text-gray-800"
-                  : "bg-green-500 text-white"
-              }`}
+    <Dialog open onClose={onClose} className="relative z-[90]">
+      <div
+        aria-hidden="true"
+        className="fixed inset-0 bg-ink/25 backdrop-blur-[2px]"
+      />
+      <div className="fixed inset-0 flex items-end justify-center p-2 sm:justify-end sm:p-5">
+        <DialogPanel className="flex max-h-[min(84dvh,42rem)] w-full max-w-md flex-col overflow-hidden rounded-2xl border border-ink/15 bg-paper shadow-2xl">
+          <header className="flex items-center justify-between gap-4 border-b border-ink/10 bg-paper px-4 py-4 sm:px-5">
+            <div className="flex min-w-0 items-center gap-3">
+              <Image
+                src={assets.ai}
+                alt=""
+                width={28}
+                height={28}
+                className="size-7 shrink-0 object-contain"
+              />
+              <div className="min-w-0">
+                <DialogTitle className="font-serif text-xl">
+                  Nour&apos;s portfolio guide
+                </DialogTitle>
+                <p className="text-sm text-ink/65">
+                  A quick guide to the information on this site
+                </p>
+              </div>
+            </div>
+            <button
+              type="button"
+              onClick={onClose}
+              aria-label="Close portfolio guide"
+              className="inline-flex size-11 shrink-0 items-center justify-center rounded-full border border-ink/15 transition-colors hover:bg-ink/5"
             >
-              {msg.text.split("\n").map((line, i) => (
-                <p key={i}>{line}</p>
+              <XMarkIcon aria-hidden="true" className="size-5" />
+            </button>
+          </header>
+
+          <div
+            role="log"
+            aria-label="Conversation with the portfolio guide"
+            aria-live="polite"
+            className="min-h-0 flex-1 space-y-3 overflow-y-auto px-4 py-4 sm:px-5"
+          >
+            {messages.map((message, index) => (
+              <p
+                key={`${message.sender}-${index}`}
+                className={`max-w-[90%] whitespace-pre-line break-words rounded-2xl px-4 py-3 text-sm leading-relaxed ${
+                  message.sender === "guide"
+                    ? "rounded-bl-sm border border-ink/10 bg-ink/5 text-ink"
+                    : "ml-auto rounded-br-sm bg-plum text-paper"
+                }`}
+              >
+                {message.text}
+              </p>
+            ))}
+            <div ref={messagesEndRef} />
+          </div>
+
+          <div className="border-t border-ink/10 px-4 pb-3 pt-3 sm:px-5">
+            <p className="mb-2 font-mono text-sm uppercase tracking-wider text-ink/60">
+              Explore a topic
+            </p>
+            <div className="flex gap-2 overflow-x-auto pb-2">
+              {quickPrompts.map((prompt) => (
+                <button
+                  type="button"
+                  key={prompt}
+                  onClick={() => submitQuestion(prompt)}
+                  className="min-h-11 shrink-0 rounded-full border border-ink/15 px-3 py-1 text-sm font-medium transition-colors hover:border-plum hover:text-plum"
+                >
+                  {prompt}
+                </button>
               ))}
             </div>
+
+            <form onSubmit={onSubmit} className="flex min-w-0 gap-2 pt-2">
+              <label htmlFor="portfolio-guide-input" className="sr-only">
+                Ask the portfolio guide
+              </label>
+              <input
+                ref={inputRef}
+                id="portfolio-guide-input"
+                type="text"
+                value={inputValue}
+                onChange={(event) => setInputValue(event.target.value)}
+                placeholder="Ask about the portfolio…"
+                className="min-h-11 min-w-0 flex-1 rounded-xl border border-ink/20 bg-paper px-3 py-2 text-sm text-ink placeholder:text-ink/50"
+              />
+              <button
+                type="submit"
+                aria-label="Send question"
+                className="inline-flex size-11 shrink-0 items-center justify-center rounded-xl bg-plum text-paper transition-opacity hover:opacity-85"
+              >
+                <PaperAirplaneIcon aria-hidden="true" className="size-5" />
+              </button>
+            </form>
           </div>
-        ))}
-        <div ref={messagesEndRef} />
+        </DialogPanel>
       </div>
-
-      <form onSubmit={handleSend} className="p-3 border-t">
-        <div className="flex">
-          <input
-            type="text"
-            value={inputValue}
-            onChange={(e) => setInputValue(e.target.value)}
-            placeholder="Ask me anything..."
-            className="flex-1 border rounded-l-lg px-3 py-2 focus:outline-none focus:ring-1 focus:ring-green-500"
-          />
-          <button
-            type="submit"
-            className="bg-green-500 text-white px-4 py-2 rounded-r-lg hover:bg-green-600 cursor-pointer"
-          >
-            Send
-          </button>
-        </div>
-      </form>
-    </div>
+    </Dialog>
   );
-};
-
-export default AIChat;
+}

@@ -1,130 +1,75 @@
-import { assets, infoList } from "@/assets/assets";
-import React from "react";
 import Image from "next/image";
-import { motion } from "framer-motion";
+import { assets, infoList } from "@/assets/assets";
+
+const languageList = [
+  ["Arabic", "Native"],
+  ["English", "C1"],
+  ["French", "C1"],
+  ["Turkish", "B2"],
+  ["Spanish", "A2"],
+  ["Italian", "A1"],
+];
 
 const toolCategories = {
   Development: [
-    { icon: assets.vscode, name: "VS Code" },
-    { icon: assets.react, name: "React" },
-    { icon: assets.next, name: "Next.js" },
-    { icon: assets.nodejs, name: "NodeJS" },
-    { icon: assets.mongodb, name: "MongoDB" },
+    [assets.vscode, "VS Code"],
+    [assets.react, "React"],
+    [assets.next, "Next.js"],
+    [assets.nodejs, "Node.js"],
+    [assets.mongodb, "MongoDB"],
   ],
-  "Design & Prototyping": [
-    { icon: assets.figma, name: "Figma" },
-    { icon: assets.xd, name: "Adobe XD" },
+  "Design & prototyping": [
+    [assets.figma, "Figma"],
+    [assets.xd, "Adobe XD"],
   ],
   "Cloud & DevOps": [
-    { icon: assets.google, name: "Google Cloud" },
-    { icon: assets.aws, name: "AWS" },
-    { icon: assets.azure, name: "Azure" },
+    [assets.google, "Google Cloud"],
+    [assets.aws, "AWS"],
+    [assets.azure, "Azure"],
   ],
-  "Testing & Automation": [
-    { icon: assets.jest, name: "Jest" },
-    { icon: assets.junit, name: "JUnit" },
-    { icon: assets.selenium, name: "Selenium" },
+  "Testing & automation": [
+    [assets.jest, "Jest"],
+    [assets.junit, "JUnit"],
+    [assets.selenium, "Selenium"],
   ],
   Cybersecurity: [
-    { icon: assets.wireshark || assets.placeholder, name: "Wireshark" },
-    { icon: assets.burpsuite || assets.placeholder, name: "Burp Suite" },
-    { icon: assets.nmap || assets.placeholder, name: "Nmap" },
-    { icon: assets.kali || assets.placeholder, name: "Kali Linux" },
+    [assets.wireshark, "Wireshark"],
+    [assets.burpsuite, "Burp Suite"],
+    [assets.nmap, "Nmap"],
+    [assets.kali, "Kali Linux"],
   ],
-  "AI & ML": [
-    { icon: assets.tensorflow || assets.placeholder, name: "TensorFlow" },
-    { icon: assets.pytorch || assets.placeholder, name: "PyTorch" },
-    { icon: assets.jupyter || assets.placeholder, name: "Jupyter" },
+  "AI & machine learning": [
+    [assets.tensorflow, "TensorFlow"],
+    [assets.pytorch, "PyTorch"],
+    [assets.jupyter, "Jupyter"],
   ],
-  Others: [
-    { icon: assets.git, name: "Git" },
-    { icon: assets.github, name: "GitHub" },
-    { icon: assets.web, name: "Web Components" },
+  Other: [
+    [assets.git, "Git"],
+    [assets.github, "GitHub"],
+    [assets.web, "Web Components"],
   ],
 };
 
-const ToolItem = ({ icon, name }) => (
-  <motion.li
-    whileHover={{ scale: 1.1 }}
-    className="relative group flex items-center justify-center w-12 sm:w-14 aspect-square border border-gray-400 rounded-lg cursor-pointer hover:-translate-y-1 duration-500"
-  >
-    <Image src={icon} alt={name} className="w-5 sm:w-7" />
-    <span className="absolute -bottom-6 opacity-0 group-hover:opacity-100 text-xs bg-gray-400 text-white px-2 py-0.5 rounded shadow-md whitespace-nowrap transition duration-300">
-      {name}
-    </span>
-  </motion.li>
-);
-
-const Divider = ({ align = "center", width = "w-1/2" }) => (
-  <div className={`relative w-full flex justify-${align} my-10`}>
-    <motion.div
-      initial={{ scaleX: 0 }}
-      whileInView={{ scaleX: 1 }}
-      transition={{ duration: 0.8 }}
-      className={`origin-${align} ${width} h-[2px] bg-gradient-to-r from-green-300 via-blue-300 to-cyan-300 rounded-full`}
-    />
-  </div>
-);
-
-// The rest of the About component remains unchanged.
-
-const About = () => {
+export default function About() {
   return (
-    <>
-      <motion.div
-        id="about"
-        className="w-full px-5 sm:px-8 lg:px-[10%] xl:px-[12%] py-10 scroll-mt-20"
-        initial={{ opacity: 0 }}
-        whileInView={{ opacity: 1 }}
-        transition={{ duration: 1 }}
-      >
-        <motion.h4
-          initial={{ y: -20, opacity: 0 }}
-          whileInView={{ y: 0, opacity: 1 }}
-          transition={{ duration: 0.5, delay: 0.3 }}
-          className="text-center mb-2 text-lg font-Ovo pt-12 sm:pt-20"
-        >
-          📌 Introduction
-        </motion.h4>
+    <section
+      id="about"
+      aria-labelledby="about-title"
+      className="scroll-mt-24 py-[var(--section-space)]"
+    >
+      <div className="page-shell">
+        <header className="mb-12 max-w-2xl">
+          <p className="mb-3 font-mono text-sm font-medium uppercase tracking-[0.16em] text-plum">
+            A little context
+          </p>
+          <h2 id="about-title" className="font-serif text-4xl sm:text-5xl">
+            Technology, with a human point of view.
+          </h2>
+        </header>
 
-        <motion.h2
-          initial={{ y: -20, opacity: 0 }}
-          whileInView={{ y: 0, opacity: 1 }}
-          transition={{ duration: 0.5, delay: 0.5 }}
-          className="text-center text-4xl sm:text-5xl font-Ovo"
-        >
-          About me
-        </motion.h2>
-
-        {/* Main Content */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          transition={{ duration: 0.8 }}
-          className="flex w-full flex-col md:flex-row items-center md:items-stretch gap-8 lg:gap-12 my-10"
-        >
-          {/* Profile Image */}
-          <motion.div
-            initial={{ scale: 0.9, opacity: 0 }}
-            whileInView={{ scale: 1, opacity: 1 }}
-            transition={{ duration: 0.6 }}
-            className="w-48 sm:w-60 md:w-56 lg:w-64 max-w-full aspect-square md:aspect-auto md:self-stretch rounded-3xl overflow-hidden"
-          >
-            <Image
-              src={assets.user_image}
-              alt="user"
-              className="w-full h-full object-cover rounded-3xl"
-            />
-          </motion.div>
-
-          {/* Bio + Info Cards */}
-          <motion.div
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            transition={{ duration: 0.6, delay: 0.8 }}
-            className="flex-1"
-          >
-            <p className="mb-6 max-w-2xl font-Ovo text-base">
+        <div className="grid items-start gap-10 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-16">
+          <div className="min-w-0">
+            <p className="max-w-prose text-pretty text-lg leading-relaxed text-ink/80">
               I’m a Software Engineer with a strong foundation in cybersecurity,
               AI, and full-stack development — driven by innovation and a love
               for precision. I craft secure, smart solutions with elegant code
@@ -132,143 +77,115 @@ const About = () => {
               self-growth.
             </p>
 
-            <ul className="flex flex-wrap gap-4 mb-6 justify-start text-sm font-medium">
-              <li className="flex items-center gap-2">
-                🇹🇳 Arabic <span className="text-gray-500">(Native)</span>
-              </li>
-              <li className="flex items-center gap-2">
-                🇬🇧 English <span className="text-gray-500">(C1)</span>
-              </li>
-              <li className="flex items-center gap-2">
-                🇫🇷 French <span className="text-gray-500">(C1)</span>
-              </li>
-              <li className="flex items-center gap-2">
-                🇹🇷 Turkish <span className="text-gray-500">(B2)</span>
-              </li>
-              <li className="flex items-center gap-2">
-                🇪🇸 Spanish <span className="text-gray-500">(A2)</span>
-              </li>
-              <li className="flex items-center gap-2">
-                🇮🇹 Italian <span className="text-gray-500">(A1)</span>
-              </li>
-            </ul>
-
-            <motion.ul
-              initial={{ opacity: 0 }}
-              whileInView={{ opacity: 1 }}
-              transition={{ duration: 0.8, delay: 1 }}
-              className="grid grid-cols-1 sm:grid-cols-3 gap-6 max-w-2xl"
-            >
-              {infoList.map((item, index) => (
-                <motion.li
-                  whileHover={{ scale: 1.05 }}
-                  className="about-card border-[0.5px] border-gray-400 rounded-xl p-6 cursor-pointer hover:bg-gray-100 hover:-translate-y-1 duration-500 hover:shadow-gray-400"
-                  key={index}
+            <h3 className="mb-4 mt-9 font-serif text-2xl">Languages I speak</h3>
+            <ul className="flex flex-wrap gap-2">
+              {languageList.map(([language, level]) => (
+                <li
+                  key={language}
+                  className="rounded-full border border-ink/15 bg-paper/70 px-3 py-1.5 text-sm"
                 >
-                  <Image
-                    src={item.icon}
-                    alt={item.title}
-                    className="w-7 mt-3"
-                  />
-                  <h3 className="my-4 font-semibold text-gray-700">
-                    {item.title}
-                  </h3>
-                  <p className="text-gray-600 text-sm">{item.description}</p>
-                </motion.li>
+                  <span className="font-medium">{language}</span>
+                  <span className="ml-1.5 text-ink/65">{level}</span>
+                </li>
               ))}
-            </motion.ul>
-          </motion.div>
-        </motion.div>
-      </motion.div>
-      {/* Tools Section */}
-      <motion.div
-        initial={{ opacity: 0 }}
-        whileInView={{ opacity: 1 }}
-        transition={{ duration: 0.8 }}
-        className="w-full px-5 sm:px-8 lg:px-[10%] xl:px-[12%] pb-10 tool-section"
-      >
-        <motion.h4
-          initial={{ y: 20, opacity: 0 }}
-          whileInView={{ y: 0, opacity: 1 }}
-          transition={{ duration: 0.5, delay: 0.3 }}
-          className="tools-title text-3xl font-Ovo mb-6 flex items-center gap-2"
-        >
-          🛠️ Tools I use
-        </motion.h4>
-        <Divider align="start" width="w-[83%]" />
-        <div className="flex flex-wrap gap-8">
-          {Object.entries(toolCategories).map(([category, tools], idx) => (
-            <div key={idx} className="w-full sm:w-[45%] lg:w-[30%]">
-              <h5 className="text-lg font-semibold mb-3 text-gray-700">
-                {category}
-              </h5>
-              <ul className="flex flex-wrap items-center gap-3 sm:gap-4">
-                {tools.map((tool, index) => (
-                  <ToolItem key={index} icon={tool.icon} name={tool.name} />
-                ))}
-              </ul>
-            </div>
-          ))}
+            </ul>
+          </div>
+
+          <ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+            {infoList.map((item) => (
+              <li
+                key={item.title}
+                className="min-w-0 rounded-2xl border border-ink/15 bg-paper/75 p-5 shadow-sm transition-transform hover:-translate-y-1"
+              >
+                <Image
+                  src={item.icon}
+                  alt=""
+                  width={32}
+                  height={32}
+                  className="size-8 object-contain"
+                />
+                <h3 className="mt-5 font-serif text-xl">{item.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-ink/75">
+                  {item.description}
+                </p>
+              </li>
+            ))}
+          </ul>
         </div>
-      </motion.div>
-      <div className="w-full px-5 sm:px-8 lg:px-[10%] xl:px-[12%]">
-        <Divider align="start" />
-      </div>
 
-      {/* Soft Skills Section */}
-      <motion.div
-        initial={{ opacity: 0 }}
-        whileInView={{ opacity: 1 }}
-        transition={{ duration: 0.8 }}
-        className="w-full px-5 sm:px-8 lg:px-[10%] xl:px-[12%] py-10 soft-skills-section"
-      >
-        <motion.div className="flex flex-col lg:flex-row items-center lg:items-start gap-10">
-          <div className="lg:w-1/2">
-            <motion.h3
-              initial={{ y: 20, opacity: 0 }}
-              whileInView={{ y: 0, opacity: 1 }}
-              transition={{ duration: 0.6 }}
-              className="text-3xl font-Ovo mb-4 flex items-center gap-3"
-            >
-              🌟 Discover My Soft Skills
-            </motion.h3>
-            <hr className="border-gray-300 my-6 w-1/2" />
-
-            <p className="text-base text-gray-500 mt-2 italic">
-              Because tech is better with empathy.
+        <div className="mt-20 border-t border-ink/15 pt-10">
+          <div className="mb-7 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <p className="mb-2 font-mono text-sm uppercase tracking-[0.16em] text-plum">
+                Tools of the trade
+              </p>
+              <h3 className="font-serif text-3xl">A practical toolkit.</h3>
+            </div>
+            <p className="max-w-md text-pretty text-sm text-ink/70">
+              The tools behind the interface, the infrastructure, and the
+              experiments.
             </p>
-            <p className="text-left max-w-xl font-Ovo">
+          </div>
+
+          <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,14rem),1fr))] gap-x-8 gap-y-7">
+            {Object.entries(toolCategories).map(([category, tools]) => (
+              <div key={category} className="min-w-0">
+                <h4 className="mb-3 text-base font-semibold">{category}</h4>
+                <ul className="flex flex-wrap gap-2">
+                  {tools.map(([icon, name]) => (
+                    <li
+                      key={name}
+                      className="inline-flex min-w-0 items-center gap-2 rounded-full border border-ink/10 bg-paper/70 px-3 py-2 text-sm"
+                    >
+                      <Image
+                        src={icon}
+                        alt=""
+                        width={20}
+                        height={20}
+                        className="size-5 shrink-0 object-contain"
+                      />
+                      <span className="break-words">{name}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div className="mt-20 grid items-center gap-8 border-t border-ink/15 pt-10 lg:grid-cols-2 lg:gap-12">
+          <div className="min-w-0">
+            <p className="mb-2 font-mono text-sm uppercase tracking-[0.16em] text-plum">
+              Working together
+            </p>
+            <h3 className="font-serif text-3xl sm:text-4xl">
+              Good work starts with good questions.
+            </h3>
+            <p className="mt-5 max-w-prose leading-relaxed text-ink/75">
               AI-powered radar chart capturing soft skills I bring into every
               project — from empathy to leadership, creativity to time
               management.
             </p>
-            <p className="text-base text-black mt-2 mb-6">
+            <p className="mt-3 max-w-prose leading-relaxed text-ink/75">
               My soft skills are the secret sauce that makes my tech skills
               shine even brighter. They help me connect, communicate, and create
               with impact.
             </p>
-
-            <p className="italic text-base text-gray-500 mt-4">
-              "Lorsqu'on veut, on peut." — because mindset matters.
+            <p className="mt-5 font-serif text-xl italic text-berry">
+              “Lorsqu&apos;on veut, on peut.” — because mindset matters.
             </p>
           </div>
 
-          <motion.div
-            className="lg:w-1/2"
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            transition={{ duration: 0.6, delay: 0.4 }}
-          >
-            <Image
-              src={assets.chart}
-              alt="Soft Skills Radar Chart"
-              className="w-full max-w-xl rounded-3xl shadow-md"
-            />
-          </motion.div>
-        </motion.div>
-      </motion.div>
-    </>
+          <Image
+            src={assets.chart}
+            alt="Radar chart illustrating Nour’s soft skills"
+            width={1000}
+            height={720}
+            sizes="(max-width: 1024px) 90vw, 42vw"
+            className="mx-auto w-full max-w-xl rounded-2xl border border-ink/10 bg-paper/80 object-contain p-3"
+          />
+        </div>
+      </div>
+    </section>
   );
-};
-
-export default About;
+}

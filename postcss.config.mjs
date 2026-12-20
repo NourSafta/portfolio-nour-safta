@@ -1,7 +1,9 @@
 /** @type {import('postcss').Config} */
-export default {
+const postcssConfig = {
   plugins: {
     "@tailwindcss/postcss": {},
     autoprefixer: {},
   },
 };
+
+export default postcssConfig;

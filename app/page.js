@@ -1,28 +1,8 @@
-"use client";
+import HomeContent from "./components/HomeContent";
+import { getPortfolioProjects } from "../lib/projects";
 
-import { useState } from "react";
-import Navbar from "./components/Navbar";
-import Header from "./components/Header";
-import About from "./components/About";
-import Services from "./components/Services";
-import Work from "./components/Work";
-import Contact from "./components/Contact";
-import Footer from "./components/Footer";
-import AIChat from "./components/AIChat";
+export default async function Home() {
+  const projects = await getPortfolioProjects();
 
-export default function Home() {
-  const [showChat, setShowChat] = useState(false);
-
-  return (
-    <>
-      <Navbar onChatClick={() => setShowChat(true)} />
-      <Header />
-      <About />
-      <Services />
-      <Work />
-      <Contact />
-      <Footer />
-      {showChat && <AIChat onClose={() => setShowChat(false)} />}
-    </>
-  );
+  return <HomeContent projects={projects} />;
 }

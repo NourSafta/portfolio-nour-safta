@@ -1,17 +1,19 @@
 "use client";
-import React, { useState } from "react";
-import Image from "next/image";
-import { assets } from "../../assets/assets";
-import { motion } from "framer-motion";
 
-const Contact = () => {
-  const [result, setResult] = useState("");
+import { useState } from "react";
+import Image from "next/image";
+import { ArrowRightIcon, EnvelopeIcon } from "@heroicons/react/24/outline";
+import { assets } from "../../assets/assets";
+
+export default function Contact() {
+  const [result, setResult] = useState({ message: "", status: "idle" });
 
   const onSubmit = async (event) => {
     event.preventDefault();
-    setResult("Sending...");
+    setResult({ message: "Sending your message…", status: "pending" });
 
-    const formData = new FormData(event.target);
+    const form = event.currentTarget;
+    const formData = new FormData(form);
     formData.append("access_key", "d11e7263-415f-459d-b955-5e2dc83314ac");
 
     try {
@@ -19,182 +21,126 @@ const Contact = () => {
         method: "POST",
         body: formData,
       });
-
       const data = await response.json();
+
       if (data.success) {
-        setResult("✅ Message sent successfully!");
-        event.target.reset();
+        setResult({ message: "Message sent successfully.", status: "success" });
+        form.reset();
       } else {
-        setResult(`❌ ${data.message}`);
-        console.error("Submission error:", data);
+        setResult({
+          message: data.message || "Your message could not be sent. Try again.",
+          status: "error",
+        });
       }
-    } catch (error) {
-      console.error("Network error:", error);
-      setResult("❌ An error occurred. Please try again.");
+    } catch {
+      setResult({
+        message: "A network error occurred. Please try again.",
+        status: "error",
+      });
     }
   };
 
   return (
-    <motion.section
+    <section
       id="contact"
-      initial={{ opacity: 0 }}
-      whileInView={{ opacity: 1 }}
-      transition={{ duration: 1 }}
-      viewport={{ once: true }}
-      className="w-full px-5 sm:px-8 lg:px-[10%] xl:px-[12%] py-16 scroll-mt-20 
-    bg-[url('/footer-bg-color.png')] dark:bg-none bg-no-repeat bg-center bg-[length:100%_auto]"
+      aria-labelledby="contact-title"
+      className="scroll-mt-24 border-t border-ink/15 py-[var(--section-space)]"
     >
-      <motion.h4
-        initial={{ y: -20, opacity: 0 }}
-        whileInView={{ y: 0, opacity: 1 }}
-        transition={{ duration: 0.5, delay: 0.3 }}
-        viewport={{ once: true }}
-        className="text-center mb-2 text-lg font-Ovo"
-      >
-        Connect with me
-      </motion.h4>
-
-      <motion.h2
-        initial={{ y: -20, opacity: 0 }}
-        whileInView={{ y: 0, opacity: 1 }}
-        transition={{ duration: 0.5, delay: 0.5 }}
-        viewport={{ once: true }}
-        className="text-center text-4xl md:text-5xl font-Ovo"
-      >
-        Get in touch
-      </motion.h2>
-
-      <motion.p
-        initial={{ opacity: 0 }}
-        whileInView={{ opacity: 1 }}
-        transition={{ duration: 0.5, delay: 0.7 }}
-        viewport={{ once: true }}
-        className="text-center max-w-2xl mx-auto mt-5 mb-12 font-Ovo text-gray-700 dark:text-gray-300"
-      >
-        I’m always open to discussing new projects, creative ideas, or
-        opportunities to collaborate. Use the form below to reach out!
-      </motion.p>
-
-      <motion.form
-        onSubmit={onSubmit}
-        initial={{ opacity: 0 }}
-        whileInView={{ opacity: 1 }}
-        transition={{ duration: 0.5, delay: 0.9 }}
-        viewport={{ once: true }}
-        className="max-w-2xl mx-auto"
-      >
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-10 mb-8">
-          <motion.div
-            initial={{ x: -50, opacity: 0 }}
-            whileInView={{ x: 0, opacity: 1 }}
-            transition={{ duration: 0.6, delay: 1.1 }}
-            viewport={{ once: true }}
-            className="flex flex-col"
-          >
-            <label
-              htmlFor="name"
-              className="mb-2 text-sm font-medium text-gray-700 dark:text-gray-300"
-            >
-              Your Name
-            </label>
-            <input
-              type="text"
-              id="name"
-              name="name"
-              required
-              placeholder="Enter your name"
-              className="p-3 outline-none border border-gray-400 rounded-md bg-white dark:bg-gray-800 dark:text-white dark:placeholder-gray-400"
-            />
-          </motion.div>
-
-          <motion.div
-            initial={{ x: 50, opacity: 0 }}
-            whileInView={{ x: 0, opacity: 1 }}
-            transition={{ duration: 0.6, delay: 1.2 }}
-            viewport={{ once: true }}
-            className="flex flex-col"
-          >
-            <label
-              htmlFor="email"
-              className="mb-2 text-sm font-medium text-gray-700 dark:text-gray-300"
-            >
-              Your Email
-            </label>
-            <input
-              type="email"
-              id="email"
-              name="email"
-              required
-              placeholder="Enter your email"
-              className="p-3 outline-none border border-gray-400 rounded-md bg-white dark:bg-gray-800 dark:text-white dark:placeholder-gray-400"
-            />
-          </motion.div>
-        </div>
-
-        <motion.div
-          initial={{ y: 100, opacity: 0 }}
-          whileInView={{ y: 0, opacity: 1 }}
-          transition={{ duration: 0.6, delay: 1.3 }}
-          viewport={{ once: true }}
-          className="flex flex-col"
-        >
-          <label
-            htmlFor="message"
-            className="mb-2 text-sm font-medium text-gray-700 dark:text-gray-300"
-          >
-            Your Message
-          </label>
-          <textarea
-            id="message"
-            name="message"
-            rows="6"
-            required
-            placeholder="Enter your message"
-            className="w-full p-4 outline-none border border-gray-400 rounded-md bg-white dark:bg-gray-800 dark:text-white dark:placeholder-gray-400 mb-6"
-          ></textarea>
-        </motion.div>
-
-        <motion.button
-          whileHover={{ scale: 1.05 }}
-          transition={{ duration: 0.3 }}
-          type="submit"
-          className="py-3 px-8 w-max flex items-center gap-2 bg-black/80 text-white rounded-full mx-auto hover:bg-black duration-500 cursor-pointer"
-        >
-          Submit now
-          <Image
-            src={assets.right_arrow_white}
-            alt="Arrow pointing right"
-            className="w-4"
+      <div className="page-shell">
+        <header className="mx-auto mb-10 max-w-2xl text-center">
+          <EnvelopeIcon
+            aria-hidden="true"
+            className="mx-auto mb-4 size-8 text-plum"
           />
-        </motion.button>
-
-        {result && (
-          <p
-            className={`mt-4 text-center font-medium ${
-              result.includes("✅")
-                ? "text-green-600"
-                : result.includes("❌")
-                ? "text-red-500"
-                : "text-gray-700"
-            }`}
-          >
-            {result}
+          <p className="mb-3 font-mono text-sm uppercase tracking-[0.16em] text-plum">
+            Get in touch
           </p>
-        )}
-      </motion.form>
+          <h2 id="contact-title" className="font-serif text-4xl sm:text-5xl">
+            Let’s start a conversation.
+          </h2>
+          <p className="mt-4 text-pretty leading-relaxed text-ink/70">
+            I’m always open to discussing new projects, creative ideas, or
+            opportunities to collaborate. Use the form below to reach out.
+          </p>
+        </header>
 
-      <p className="mt-12 text-center text-sm text-gray-600 dark:text-gray-400">
-        Prefer a faster route? Feel free to{" "}
-        <a
-          href="mailto:saftanour@gmail.com"
-          className="text-green-700 font-medium hover:underline"
+        <form
+          onSubmit={onSubmit}
+          className="mx-auto grid w-full max-w-3xl gap-5 rounded-2xl border border-ink/15 bg-paper/80 p-5 shadow-sm sm:p-8"
         >
-          email me directly
-        </a>
-        .
-      </p>
-    </motion.section>
-  );
-};
+          <div className="grid min-w-0 gap-5 sm:grid-cols-2">
+            <label className="grid min-w-0 gap-2 text-sm font-medium">
+              Your name
+              <input
+                type="text"
+                name="name"
+                autoComplete="name"
+                required
+                placeholder="Enter your name"
+                className="min-h-12 w-full min-w-0 rounded-xl border border-ink/20 bg-paper px-4 py-3 text-base text-ink placeholder:text-ink/50"
+              />
+            </label>
+            <label className="grid min-w-0 gap-2 text-sm font-medium">
+              Your email
+              <input
+                type="email"
+                name="email"
+                autoComplete="email"
+                required
+                placeholder="Enter your email"
+                className="min-h-12 w-full min-w-0 rounded-xl border border-ink/20 bg-paper px-4 py-3 text-base text-ink placeholder:text-ink/50"
+              />
+            </label>
+          </div>
 
-export default Contact;
+          <label className="grid gap-2 text-sm font-medium">
+            Your message
+            <textarea
+              name="message"
+              rows={6}
+              required
+              placeholder="Tell me a little about what you have in mind"
+              className="w-full min-w-0 resize-y rounded-xl border border-ink/20 bg-paper px-4 py-3 text-base leading-relaxed text-ink placeholder:text-ink/50"
+            />
+          </label>
+
+          <div className="flex flex-col items-center gap-3 sm:flex-row sm:justify-between">
+            <button
+              type="submit"
+              disabled={result.status === "pending"}
+              className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-plum px-6 py-3 font-semibold text-paper transition-colors hover:bg-plum/90 disabled:cursor-wait disabled:opacity-70 sm:w-auto"
+            >
+              {result.status === "pending" ? "Sending…" : "Send a message"}
+              <ArrowRightIcon aria-hidden="true" className="size-4" />
+            </button>
+            {result.message && (
+              <p
+                aria-live="polite"
+                role="status"
+                className={`text-sm ${
+                  result.status === "error"
+                    ? "text-berry"
+                    : result.status === "success"
+                      ? "text-leaf"
+                      : "text-ink/70"
+                }`}
+              >
+                {result.message}
+              </p>
+            )}
+          </div>
+        </form>
+
+        <p className="mt-8 text-center text-sm text-ink/70">
+          Prefer a direct note?{" "}
+          <a
+            href="mailto:saftanour@gmail.com"
+            className="font-semibold text-plum underline decoration-ink/30 underline-offset-4 hover:decoration-plum"
+          >
+            saftanour@gmail.com
+          </a>
+        </p>
+      </div>
+    </section>
+  );
+}

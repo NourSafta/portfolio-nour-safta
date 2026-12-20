@@ -1,269 +1,278 @@
-import React, { useRef, useState, useEffect } from "react";
+"use client";
+
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
+import {
+  ArrowUpRightIcon,
+  Bars3Icon,
+  HeartIcon,
+  MoonIcon,
+  SunIcon,
+  XMarkIcon,
+} from "@heroicons/react/24/outline";
 import { assets } from "../../assets/assets";
 import FavoritesModal from "./FavoritesModal";
 
-const sections = ["top", "about", "services", "work", "contact"];
+const sections = [
+  ["top", "Home"],
+  ["work", "Selected work"],
+  ["about", "About"],
+  ["services", "Services"],
+  ["contact", "Contact"],
+];
 
-const Navbar = ({ onChatClick }) => {
-  const [isScroll, setIsScroll] = useState(false);
+export default function Navbar({ onChatClick }) {
+  const [isScrolled, setIsScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState("top");
   const [scrollProgress, setScrollProgress] = useState(0);
-  const [darkMode, setDarkMode] = useState(false);
-  const sideMenuRef = useRef();
-  const [isFavesOpen, setIsFavesOpen] = useState(false);
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [isFavoritesOpen, setIsFavoritesOpen] = useState(false);
+  const mobileNavRef = useRef(null);
+  const menuButtonRef = useRef(null);
+  const returnFocusToMenuRef = useRef(false);
 
   useEffect(() => {
-    const savedMode = localStorage.getItem("theme");
-    const prefersDark = window.matchMedia(
-      "(prefers-color-scheme: dark)"
-    ).matches;
+    let frame = 0;
 
-    if (savedMode === "dark" || (!savedMode && prefersDark)) {
-      document.documentElement.classList.add("dark");
-      setDarkMode(true);
-    } else {
-      document.documentElement.classList.remove("dark");
-      setDarkMode(false);
-    }
-  }, []);
+    const updateScrollState = () => {
+      if (frame) return;
 
-  const toggleDarkMode = () => {
-    const newMode = !darkMode;
-    setDarkMode(newMode);
-    localStorage.setItem("theme", newMode ? "dark" : "light");
-    document.documentElement.classList.toggle("dark", newMode);
-  };
+      frame = window.requestAnimationFrame(() => {
+        frame = 0;
+        setIsScrolled(window.scrollY > 24);
 
-  useEffect(() => {
-    const handleScroll = () => {
-      setIsScroll(window.scrollY > 50);
-      const scrollPosition = window.scrollY + window.innerHeight / 3;
-      let current = "top";
-      sections.forEach((id) => {
-        const el = document.getElementById(id);
-        if (el && el.offsetTop <= scrollPosition) {
-          current = id;
-        }
+        const activePosition = window.scrollY + window.innerHeight / 3;
+        const currentSection = [...sections]
+          .reverse()
+          .find(([id]) => {
+            const section = document.getElementById(id);
+            return section && section.offsetTop <= activePosition;
+          });
+        setActiveSection(currentSection?.[0] ?? "top");
+
+        const scrollableHeight =
+          document.documentElement.scrollHeight - window.innerHeight;
+        const percentage =
+          scrollableHeight > 0 ? (window.scrollY / scrollableHeight) * 100 : 0;
+        setScrollProgress(Math.min(100, Math.max(0, percentage)));
       });
-      setActiveSection(current);
-
-      const scrollTop = window.scrollY;
-      const docHeight =
-        document.documentElement.scrollHeight - window.innerHeight;
-      const scrolled = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
-      setScrollProgress(scrolled);
     };
 
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
+    window.addEventListener("scroll", updateScrollState, { passive: true });
+    window.addEventListener("resize", updateScrollState);
+
+    return () => {
+      window.cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", updateScrollState);
+      window.removeEventListener("resize", updateScrollState);
+    };
   }, []);
 
-  const openMenu = () => {
-    sideMenuRef.current?.classList.remove("translate-x-full");
+  useEffect(() => {
+    if (!isMenuOpen) return undefined;
+
+    const closeOnEscape = (event) => {
+      if (event.key !== "Escape") return;
+      setIsMenuOpen(false);
+      window.requestAnimationFrame(() => menuButtonRef.current?.focus());
+    };
+
+    window.addEventListener("keydown", closeOnEscape);
+    mobileNavRef.current?.querySelector("a")?.focus();
+
+    return () => window.removeEventListener("keydown", closeOnEscape);
+  }, [isMenuOpen]);
+
+  const toggleTheme = () => {
+    const isDark = document.documentElement.classList.toggle("dark");
+
+    try {
+      window.localStorage.setItem("theme", isDark ? "dark" : "light");
+    } catch {
+      // The current theme still works when browser storage is unavailable.
+    }
   };
 
-  const closeMenu = () => {
-    sideMenuRef.current?.classList.add("translate-x-full");
+  const openFavorites = () => {
+    returnFocusToMenuRef.current = isMenuOpen;
+    setIsMenuOpen(false);
+    setIsFavoritesOpen(true);
   };
 
-  const linkClasses = (id) =>
-    `font-Ovo transition-all flex items-center gap-2 hover:font-bold group ${
-      activeSection === id
-        ? "text-black dark:text-white underline underline-offset-4 decoration-green-600"
-        : "text-black dark:text-white"
-    } hover:text-[#014421]`;
+  const closeFavorites = () => {
+    setIsFavoritesOpen(false);
+    if (!returnFocusToMenuRef.current) return;
+
+    returnFocusToMenuRef.current = false;
+    window.requestAnimationFrame(() => menuButtonRef.current?.focus());
+  };
 
   return (
     <>
       <div
-        className="fixed top-0 left-0 h-1 bg-green-500 z-[9999] transition-all duration-300"
-        style={{ width: `${scrollProgress}%` }}
-      />
-      <nav
-        className={`w-full fixed px-5 lg:px-8 xl:px-[8%] py-4 flex justify-between items-center z-50 transition-all duration-300 ${
-          isScroll
-            ? "bg-white dark:bg-gray-900 bg-opacity-60 backdrop-blur-md shadow-lg shadow-green-100"
-            : ""
+        aria-label="Page scroll progress"
+        aria-valuemin={0}
+        aria-valuemax={100}
+        aria-valuenow={Math.round(scrollProgress)}
+        role="progressbar"
+        className="fixed inset-x-0 top-0 z-[60] h-1 bg-transparent"
+      >
+        <span
+          className="block h-full bg-leaf transition-[width] duration-150"
+          style={{ width: `${scrollProgress}%` }}
+        />
+      </div>
+
+      <header
+        className={`fixed inset-x-0 top-0 z-50 transition-colors duration-200 ${
+          isScrolled
+            ? "border-b border-ink/10 bg-paper/95 shadow-sm backdrop-blur-lg"
+            : "bg-paper/85 backdrop-blur-sm"
         }`}
       >
-        <a href="#top">
-          {assets.logo ? (
-            <>
+        <nav aria-label="Primary navigation" className="page-shell">
+          <div className="flex min-h-[4.75rem] items-center justify-between gap-3 sm:gap-5">
+            <a
+              href="#top"
+              className="flex min-w-0 shrink items-center rounded-sm"
+              aria-label="Nour Safta, home"
+              onClick={() => setIsMenuOpen(false)}
+            >
               <Image
                 src={assets.logo}
-                alt="Light Logo"
-                className="w-28 sm:w-36 block dark:hidden"
+                alt="Nour Safta"
+                width={152}
+                height={42}
+                sizes="(max-width: 640px) 7rem, 9.5rem"
+                className="h-auto w-28 sm:w-36"
+                priority
               />
-              <Image
-                src={assets.logo_dark}
-                alt="Dark Logo"
-                className="w-28 sm:w-36 hidden dark:block"
-              />
-            </>
-          ) : (
-            <div className="w-[180px] h-[40px] bg-gray-200 mr-14"></div>
-          )}
-        </a>
+            </a>
 
-        <ul className="hidden md:flex items-center gap-6 lg:gap-8 rounded-full px-8 py-3 bg-gradient-to-r from-green-400 to-green-500 bg-opacity-80 backdrop-blur-sm shadow-md cursor-pointer">
-          {sections.map((id, index) => (
-            <li key={index}>
-              <a className={linkClasses(id)} href={`#${id}`}>
-                <Image
-                  src={
-                    id === "top"
-                      ? assets.home
-                      : id === "about"
-                      ? assets.about
-                      : id === "services"
-                      ? assets.service
-                      : id === "work"
-                      ? assets.briefcase
-                      : assets.email
-                  }
-                  alt={id}
-                  width={20}
-                  height={20}
-                  className="transition duration-300 group-hover:scale-110"
-                />
-                {id === "top"
-                  ? "Home"
-                  : id === "about"
-                  ? "About me"
-                  : id === "services"
-                  ? "Services"
-                  : id === "work"
-                  ? "My Work"
-                  : "Contact me"}
-              </a>
-            </li>
-          ))}
-          <li>
-            <button
-              onClick={() => setIsFavesOpen(true)}
-              className="font-Ovo transition-all flex items-center gap-2 hover:text-[#014421] hover:font-bold group"
-            >
-              <Image
-                src={assets.heart}
-                alt="Faves"
-                width={20}
-                height={20}
-                className="transition-transform duration-300 group-hover:scale-110 group-hover:rotate-6"
-              />
-              <span className="group-hover:tracking-wide transition-all duration-300 cursor-pointer">
-                Faves
-              </span>
-            </button>
-          </li>
-        </ul>
+            <ul className="hidden items-center gap-1 rounded-full border border-ink/10 bg-paper/80 p-1 shadow-sm min-[72rem]:flex">
+              {sections.map(([id, label]) => (
+                <li key={id}>
+                  <a
+                    aria-current={activeSection === id ? "location" : undefined}
+                    className={`block min-h-11 rounded-full px-3 py-2 text-sm font-medium transition-colors focus-visible:relative focus-visible:z-10 ${
+                      activeSection === id
+                        ? "bg-plum/10 text-plum"
+                        : "text-ink/80 hover:bg-ink/5 hover:text-plum"
+                    }`}
+                    href={`#${id}`}
+                  >
+                    {label}
+                  </a>
+                </li>
+              ))}
+              <li>
+                <button
+                  type="button"
+                  onClick={() => setIsFavoritesOpen(true)}
+                  className="flex min-h-11 items-center gap-1.5 rounded-full px-3 py-2 text-sm font-medium text-ink/80 transition-colors hover:bg-berry/10 hover:text-berry"
+                >
+                  <HeartIcon aria-hidden="true" className="size-4" />
+                  Faves
+                </button>
+              </li>
+            </ul>
 
-        <div className="flex items-center gap-4">
-          <button
-            onClick={onChatClick}
-            className="hidden lg:flex outline-none cursor-pointer border-none px-10 py-2.5 font-Ovo relative inline-block tracking-wider font-medium text-base rounded-full overflow-hidden bg-[#59e359] text-white ml-4 group hover:scale-105 active:scale-95 focus:ring-2 focus:ring-green-300 focus:ring-offset-2 transition-all duration-300"
-          >
-            <div className="flex items-center gap-2 relative z-10">
-              <Image
-                src={assets.ai}
-                alt="AI Icon"
-                width={20}
-                height={20}
-                className="transition-all duration-300 group-hover:scale-110"
-              />
-              <span className="group-hover:text-black group-hover:font-semibold">
-                Nour AI
-              </span>
-            </div>
-            <span className="absolute inset-0 bg-black w-[120%] left-[-10%] skew-x-[30deg] transition-transform duration-300 group-hover:translate-x-[100%]" />
-          </button>
-
-          <button
-            onClick={toggleDarkMode}
-            className="hidden md:block w-10 h-10 rounded-full border border-green-500 flex items-center justify-center hover:bg-green-100 dark:hover:bg-green-800 transition-colors cursor-pointer"
-            title="Toggle Dark Mode"
-          >
-            <span className="text-xl">{darkMode ? "🌞" : "🌙"}</span>
-          </button>
-
-          <button
-            className="block md:hidden ml-3 cursor-pointer"
-            onClick={openMenu}
-          >
-            <Image src={assets.menu_black} alt="Menu Icon" className="w-6" />
-          </button>
-        </div>
-
-        <ul
-          ref={sideMenuRef}
-          className="flex md:hidden flex-col gap-4 py-20 px-8 fixed top-0 right-0 w-64 max-w-[85vw] h-[100dvh] bg-green-50 dark:bg-gray-900 backdrop-blur-md transition-transform duration-500 z-[100] shadow-2xl cursor-pointer translate-x-full"
-        >
-          <div
-            className="absolute top-6 right-6 cursor-pointer"
-            onClick={closeMenu}
-          >
-            <Image src={assets.close_black} alt="Close Icon" className="w-5" />
-          </div>
-          {sections.map((id, index) => (
-            <li key={index}>
-              <a
-                className="font-Ovo hover:text-green-500 transition-colors flex items-center gap-2"
-                onClick={closeMenu}
-                href={`#${id}`}
+            <div className="flex shrink-0 items-center gap-2">
+              <button
+                type="button"
+                onClick={toggleTheme}
+                className="inline-flex size-11 items-center justify-center rounded-full border border-ink/15 bg-paper text-plum transition-colors hover:bg-plum/10"
+                aria-label="Toggle color theme"
+                title="Toggle color theme"
               >
-                <Image
-                  src={
-                    id === "top"
-                      ? assets.home
-                      : id === "about"
-                      ? assets.about
-                      : id === "services"
-                      ? assets.service
-                      : id === "work"
-                      ? assets.briefcase
-                      : assets.email
-                  }
-                  alt={id}
-                  width={20}
-                  height={20}
+                <SunIcon aria-hidden="true" className="size-5 dark:hidden" />
+                <MoonIcon
+                  aria-hidden="true"
+                  className="hidden size-5 dark:block"
                 />
-                {id === "top"
-                  ? "Home"
-                  : id === "about"
-                  ? "About me"
-                  : id === "services"
-                  ? "Services"
-                  : id === "work"
-                  ? "My Work"
-                  : "Contact me"}
-              </a>
-            </li>
-          ))}
-          <li>
-            <button
-              onClick={() => setIsFavesOpen(true)}
-              className="font-Ovo transition-all flex items-center gap-2 hover:text-[#014421] hover:font-bold group"
+              </button>
+
+              <button
+                ref={menuButtonRef}
+                type="button"
+                onClick={() => setIsMenuOpen((open) => !open)}
+                aria-expanded={isMenuOpen}
+                aria-controls="mobile-navigation"
+                aria-label={isMenuOpen ? "Close menu" : "Open menu"}
+                className="inline-flex size-11 items-center justify-center rounded-full border border-ink/15 bg-paper text-ink transition-colors hover:bg-plum/10 min-[72rem]:hidden"
+              >
+                {isMenuOpen ? (
+                  <XMarkIcon aria-hidden="true" className="size-5" />
+                ) : (
+                  <Bars3Icon aria-hidden="true" className="size-5" />
+                )}
+              </button>
+
+              <button
+                type="button"
+                onClick={onChatClick}
+                className="hidden items-center gap-2 rounded-full bg-plum px-4 py-2.5 text-sm font-semibold text-paper transition-transform hover:-translate-y-0.5 focus-visible:ring-offset-2 min-[72rem]:inline-flex"
+              >
+                <span>Portfolio guide</span>
+                <ArrowUpRightIcon aria-hidden="true" className="size-4" />
+              </button>
+            </div>
+          </div>
+
+          {isMenuOpen && (
+            <div
+              id="mobile-navigation"
+              ref={mobileNavRef}
+              className="mb-4 rounded-2xl border border-ink/10 bg-paper p-3 shadow-lg min-[72rem]:hidden"
             >
-              <Image
-                src={assets.heart}
-                alt="Faves"
-                width={20}
-                height={20}
-                className="transition-transform duration-300 group-hover:scale-110 group-hover:rotate-6"
-              />
-              <span className="group-hover:tracking-wide transition-all duration-300 cursor-pointer">
-                Faves
-              </span>
-            </button>
-          </li>
-        </ul>
-      </nav>
+              <ul className="grid gap-1">
+                {sections.map(([id, label]) => (
+                  <li key={id}>
+                    <a
+                      aria-current={activeSection === id ? "location" : undefined}
+                      href={`#${id}`}
+                      onClick={() => setIsMenuOpen(false)}
+                      className={`block rounded-xl px-4 py-3 text-base transition-colors hover:bg-plum/10 hover:text-plum ${
+                        activeSection === id ? "bg-plum/10 text-plum" : ""
+                      }`}
+                    >
+                      {label}
+                    </a>
+                  </li>
+                ))}
+                <li>
+                  <button
+                    type="button"
+                    onClick={openFavorites}
+                    className="flex w-full items-center gap-2 rounded-xl px-4 py-3 text-base transition-colors hover:bg-berry/10 hover:text-berry"
+                  >
+                    <HeartIcon aria-hidden="true" className="size-5" />
+                    Favorites
+                  </button>
+                </li>
+                <li>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setIsMenuOpen(false);
+                      onChatClick?.();
+                    }}
+                    className="flex w-full items-center justify-between rounded-xl bg-plum px-4 py-3 text-base font-semibold text-paper"
+                  >
+                    Portfolio guide
+                    <ArrowUpRightIcon aria-hidden="true" className="size-5" />
+                  </button>
+                </li>
+              </ul>
+            </div>
+          )}
+        </nav>
+      </header>
+
       <FavoritesModal
-        open={isFavesOpen}
-        onClose={() => setIsFavesOpen(false)}
+        open={isFavoritesOpen}
+        onClose={closeFavorites}
       />
     </>
   );
-};
-
-export default Navbar;
+}

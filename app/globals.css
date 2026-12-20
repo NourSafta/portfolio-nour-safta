@@ -1,17 +1,88 @@
 @import "tailwindcss";
 
-* {
-  font-family: Outfit;
+@theme inline {
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-plum: var(--plum);
+  --color-leaf: var(--leaf);
+  --color-berry: var(--berry);
+  --font-sans: var(--font-dm-sans);
+  --font-serif: var(--font-fraunces);
+  --font-mono: var(--font-dm-sans);
 }
 
-html,
-body {
-  width: 100%;
-  max-width: 100%;
+:root {
+  color-scheme: light;
+  --paper: #f5f1e9;
+  --ink: #29262e;
+  --plum: #654d73;
+  --leaf: #3e705f;
+  --berry: #925363;
+  --page-gutter: clamp(1rem, 4vw, 3.5rem);
+  --section-space: clamp(4.5rem, 9vw, 8rem);
+  --reading-width: 68rem;
+  --display-width: 84rem;
+  scroll-padding-top: 6rem;
+}
+
+html.dark {
+  color-scheme: dark;
+  --paper: #211d25;
+  --ink: #f4efe8;
+  --plum: #c5aed0;
+  --leaf: #91b8a2;
+  --berry: #d5a1ae;
+}
+
+html {
+  min-width: 320px;
   min-height: 100%;
-  overflow-x: clip;
-  color-scheme: light dark;
-  transition: background-color 0.3s ease, color 0.3s ease;
+  background: var(--paper);
+  color: var(--ink);
+  scroll-behavior: smooth;
+  text-size-adjust: 100%;
+}
+
+body {
+  min-height: 100svh;
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-dm-sans), sans-serif;
+  font-size: 1rem;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-fraunces), Georgia, serif;
+  font-weight: 500;
+  line-height: 1.08;
+  text-wrap: balance;
+}
+
+p,
+li,
+label,
+input,
+textarea,
+button,
+select {
+  font: inherit;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  color: inherit;
 }
 
 img,
@@ -21,11 +92,46 @@ svg {
   max-width: 100%;
 }
 
-button,
-input,
-textarea,
-select {
-  font: inherit;
+img,
+video {
+  height: auto;
+}
+
+:focus-visible {
+  outline: 3px solid var(--leaf);
+  outline-offset: 3px;
+}
+
+::selection {
+  background: var(--plum);
+  color: var(--paper);
+}
+
+.page-shell {
+  width: min(calc(100% - 2 * var(--page-gutter)), var(--display-width));
+  margin-inline: auto;
+}
+
+.reading-width {
+  width: min(100%, var(--reading-width));
+  margin-inline: auto;
+}
+
+.paper-grain {
+  background-image: repeating-linear-gradient(
+    0deg,
+    color-mix(in srgb, var(--ink) 2%, transparent) 0,
+    color-mix(in srgb, var(--ink) 2%, transparent) 1px,
+    transparent 1px,
+    transparent 5px
+  );
+  background-size: 100% 5px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -37,159 +143,4 @@ select {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
-}
-
-/* Light mode base */
-body {
-  background-color: #ffffff;
-  color: #000000;
-}
-
-/* 🌙 DARK MODE OVERRIDES */
-html.dark body {
-  background-color: #11001f;
-  color: #ffffff;
-}
-
-/* ✅ Contact Section in Dark */
-html.dark #contact {
-  background-image: none !important;
-  background-color: #1b1d33 !important;
-}
-
-/* ✅ Navbar Scroll Fix */
-html.dark nav.bg-white {
-  background-color: #1f2937 !important; /* gray-800 */
-}
-
-/* ✅ Resume Button Text */
-html.dark .resume-btn {
-  background-color: #1f2937 !important; /* gray-800 */
-  color: #ffffff !important;
-  border-color: #999 !important;
-}
-
-/* ✅ Invert icons that are black PNGs or SVGs */
-html.dark img.icon-dark {
-  filter: invert(1);
-}
-
-/* ✅ Fix footer link text color */
-html.dark .footer a {
-  color: #ffffff;
-}
-html.dark .footer a:hover {
-  color: #38bdf8; /* Tailwind sky-400 or tweak as needed */
-}
-
-/* ✅ Optional: tooltip fix */
-html.dark .tooltip {
-  background-color: #222;
-  color: #fff;
-}
-
-/* ✅ DARK MODE FOOTER FIX (text always white) */
-html.dark .footer {
-  color: #ffffff;
-}
-
-html.dark .footer p,
-html.dark .footer span,
-html.dark .footer a {
-  color: #ffffff;
-}
-
-/* ✅ PRESERVE original hover brand colors in dark mode */
-html.dark .footer a[href*="github"] {
-  color: #ffffff;
-}
-html.dark .footer a[href*="github"]:hover {
-  color: #000000; /* or your preferred black hover */
-}
-
-html.dark .footer a[href*="linkedin"]:hover {
-  color: #0a66c2; /* LinkedIn blue */
-}
-
-html.dark .footer a[href*="instagram"]:hover {
-  color: #e1306c; /* Instagram pink */
-}
-
-html.dark .footer a[href*="whatsapp"]:hover {
-  color: #068034; /* WhatsApp green */
-}
-
-/* ✅ Do NOT invert icons in footer */
-html.dark .footer img {
-  filter: none !important;
-}
-
-html.dark .about-card {
-  background-color: #1f1f2e; /* optional background color */
-  color: #ffffff;
-}
-
-html.dark .about-card p,
-html.dark .about-card h3,
-html.dark .about-card span,
-html.dark .about-card div {
-  color: #ffffff;
-}
-
-html.dark .about-card img {
-  filter: brightness(0) invert(1);
-}
-
-/* ✅ Soft Skills Text Improvements */
-html.dark .soft-skills-section p {
-  color: #e0e0e0; /* Softer than white, higher contrast */
-}
-
-html.dark .soft-skills-section p.italic {
-  color: #b0b0b0; /* Subtle, readable italics */
-  font-style: italic;
-}
-
-/* ✅ Tool Categories Text Fix */
-html.dark .tool-section h5 {
-  color: #f0f0f0; /* Almost white for visibility */
-}
-
-html.dark .tools-title {
-  color: #ffffff;
-}
-/* 🌙 Work Section Fixes */
-html.dark #work p,
-html.dark #work h2,
-html.dark #work h4,
-html.dark #work .text-gray-700,
-html.dark #work .text-gray-800 {
-  color: #ffffff !important;
-}
-
-/* For subtle paragraphs like the subtitle */
-html.dark #work .subtitle {
-  color: #cccccc !important;
-}
-
-/* Optional: button text hover fix */
-html.dark #work button:hover {
-  background-color: rgba(255, 255, 255, 0.05);
-}
-/* Fix project card title/description on light overlay in dark mode */
-html.dark #work .group h2,
-html.dark #work .group p {
-  color: #1a1a1a !important; /* dark text for white card */
-}
-/* 🌓 Contact Section Text Contrast Fix */
-html.dark #contact h2,
-html.dark #contact h4,
-html.dark #contact p,
-html.dark #contact label {
-  color: #e5e7eb; /* Tailwind gray-200 */
-}
-
-/* Optional: button text clarity override (if needed) */
-html.dark #contact button {
-  color: #ffffff;
 }
